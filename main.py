@@ -20,6 +20,11 @@ def main() -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     text = ENTRY.strip()
     assert 1 <= len(text) <= 180, f"entry is {len(text)} characters"
+    # One sentence only: no sentence-ending period before the final one,
+    # no line breaks, no trailing newline — the gate counts every character.
+    body = text[:-1] if text.endswith(".") else text
+    assert "." not in body, "entry must be a single sentence"
+    assert "\n" not in text and "\r" not in text, "entry must be one line"
     output_path.write_text(text, encoding="utf-8")
     print(f"wrote {len(text)} characters to {output_path}")
 
